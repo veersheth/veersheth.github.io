@@ -20,7 +20,7 @@
 #text(1.1em)[*Veer Sheth*] #h(1fr) (+61) 045 2309 691 
 
 #link("https://veersheth.github.io/")[veersheth.github.io] #h(1fr) 
-#link("mailto:v.sheth@student.unsw.edu.au")[v.sheth\@student.unsw.edu.au] #h(1fr) 
+#link("mailto:veerksheth@gmail.com")[veerksheth\@gmail.com] #h(1fr) 
 #link("https://github.com/veersheth")[github.com/veersheth] #h(1fr)
 #link("https://linkedin.com/in/veersheth")[linkedin.com/in/veersheth]
 
