@@ -270,3 +270,31 @@ a:focus-visible {
 .footer {
   text-align: center;
 }
+
+@media (max-width: 640px) {
+  body {
+    line-height: 1.8;
+  }
+
+  .email-text {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .android-apps-card,
+  .experience-card-header {
+    display: block;
+  }
+
+  .android-apps-link {
+    display: block;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .project-card-skills,
+  .footer {
+    text-align: left;
+  }
+}
