@@ -8,12 +8,6 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Veer Sheth">
     <meta property="og:description" content="Computer Science graduate from UNSW. Projects, experience and tools.">
-    <script>
-      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      let savedTheme;
-      try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage may be unavailable. */ }
-      document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme;
-    </script>
     <link rel="stylesheet" href="styles2.css">
   </head>
   <body>
@@ -92,16 +86,30 @@
     <div class="footer">2026</div>
     <script>
       const emailButton = document.querySelector('.email-text');
+      const emailLabel = 'veerksheth [at] gmail [dot] com';
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let restoreEmailTimer;
+      let messageVersion = 0;
+
+      async function showEmailMessage(message) {
+        const version = ++messageVersion;
+        emailButton.classList.add('is-changing');
+        await new Promise(resolve => setTimeout(resolve, reduceMotion.matches ? 0 : 160));
+        if (version !== messageVersion) return;
+        emailButton.textContent = message;
+        emailButton.setAttribute('aria-label', message === emailLabel ? 'Copy email address' : message);
+        emailButton.classList.remove('is-changing');
+      }
+
       emailButton.addEventListener('click', async () => {
+        clearTimeout(restoreEmailTimer);
         try {
           await navigator.clipboard.writeText('veerksheth@gmail.com');
-          emailButton.textContent = 'Copied to clipboard';
-          setTimeout(() => {
-            emailButton.textContent = 'veerksheth [at] gmail [dot] com';
-          }, 2000);
+          await showEmailMessage('Copied to clipboard');
         } catch {
-          emailButton.textContent = 'Could not copy email';
+          await showEmailMessage('Could not copy email');
         }
+        restoreEmailTimer = setTimeout(() => showEmailMessage(emailLabel), 2000);
       });
     </script>
   </body>

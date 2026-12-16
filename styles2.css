@@ -2,20 +2,22 @@
 
 :root {
   color-scheme: light;
-  --background: #fff;
+  --background: #fbfaf6;
   --text: #222;
   --muted: #666;
   --border: #ddd;
-  --accent: #e5e566;
+  --accent: #b4b431;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --background: #181818;
-  --text: #eee;
-  --muted: #aaa;
-  --border: #444;
-  --accent: #FFFAA0;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #181818;
+    --text: #eee;
+    --muted: #aaa;
+    --border: #444;
+    --accent: #FFFAA0;
+  }
 }
 
 body {
@@ -25,6 +27,7 @@ body {
   background: var(--background);
   color: var(--text);
   font: 16px/1.6 'Source Serif 4', Georgia, serif;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .hello,
@@ -64,6 +67,7 @@ body {
   border: 1px solid var(--accent);
   border-radius: 50%;
   background: var(--accent);
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
 
 @keyframes blur-in {
@@ -123,6 +127,7 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  transition: color 200ms ease;
 }
 
 .links a,
@@ -148,6 +153,11 @@ a:focus-visible {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition: color 200ms ease, opacity 160ms ease;
+}
+
+.email-text.is-changing {
+  opacity: 0;
 }
 
 .email-text:hover,
@@ -179,6 +189,7 @@ a:focus-visible {
   text-align: right;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 200ms ease;
 }
 
 .android-apps-card,
@@ -187,6 +198,7 @@ a:focus-visible {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
+  transition: border-color 200ms ease, color 200ms ease;
 }
 
 .experience-card + .experience-card,
@@ -213,6 +225,10 @@ a:focus-visible {
   color: var(--accent);
 }
 
+.project-card-title {
+  transition: color 200ms ease;
+}
+
 .experience-card-header {
   display: flex;
   flex-wrap: wrap;
@@ -230,10 +246,12 @@ a:focus-visible {
 .project-card-skills,
 .footer {
   color: var(--muted);
+  transition: color 200ms ease;
 }
 
 .experience-card-date .highlight {
   color: var(--accent);
+  transition: color 200ms ease;
 }
 
 .project-card-description {
@@ -242,6 +260,25 @@ a:focus-visible {
 
 .project-card-skills {
   text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .name-circle,
+  a,
+  .email-text,
+  .android-apps-link,
+  .android-apps-card,
+  .experience-card,
+  .project-card,
+  .project-card-title,
+  .experience-card-date,
+  .experience-card-company,
+  .project-card-skills,
+  .footer,
+  .experience-card-date .highlight {
+    transition: none;
+  }
 }
 
 .footer {
