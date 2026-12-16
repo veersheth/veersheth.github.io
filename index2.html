@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veer Sheth</title>
+    <meta name="description" content="Veer Sheth: UNSW Computer Science graduate, COMP1531 tutor, based in Sydney.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Veer Sheth">
+    <meta property="og:description" content="Computer Science graduate from UNSW. Projects, experience and tools.">
+    <script>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage may be unavailable. */ }
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme;
+    </script>
+    <link rel="stylesheet" href="styles2.css">
+  </head>
+  <body>
+    <div class="hello">
+      <div class="name-row">
+        <div class="name-circle-wrapper"><div class="name-circle"></div></div>
+        <div class="name">Veer Sheth</div>
+      </div>
+      <div class="hello-content">
+        <div class="about">Computer Science graduate from the University of New South Wales. Tutor for COMP1531 Software Engineering Fundamentals. Based in Sydney.</div>
+        <div class="links">
+          <a class="contact link" href="resume.pdf" download="Veer_Sheth_Resume.pdf">Resume</a>
+          <a class="contact link" href="https://veersheth.medium.com/" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a class="contact link" href="https://github.com/veersheth" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="contact link" href="https://linkedin.com/in/veersheth" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="email-text" type="button" aria-label="Copy email address">veerksheth [at] gmail [dot] com</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="android-apps" aria-labelledby="android-apps-heading">
+      <h2 class="heading" id="android-apps-heading">Yellow Dot Apps</h2>
+      <a class="android-apps-card" href="https://play.google.com/store/apps/dev?id=6337743816985650665" target="_blank" rel="noopener noreferrer">
+        <span class="android-apps-description">High quality Android applications</span>
+        <span class="android-apps-link">View on Google Play</span>
+      </a>
+    </section>
+
+    <div class="experience">
+      <div class="heading">Experience</div>
+      <div class="experience-list">
+        <div class="experience-card">
+          <div class="experience-card-header">
+            <div class="experience-card-title">Academic Tutor</div>
+            <div class="experience-card-date"><span>Sep 2025 - </span><span class="highlight">Present</span></div>
+          </div>
+          <div class="experience-card-company">UNSW School of Computer Science and Engineering</div>
+        </div>
+        <div class="experience-card" style="opacity: 0.8;">
+          <div class="experience-card-header">
+            <div class="experience-card-title">Front-End Intern</div>
+            <div class="experience-card-date">Feb 2025 - May 2025</div>
+          </div>
+          <div class="experience-card-company">TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="projects">
+        <div class="heading">Projects</div>
+        <div class="projects-list">
+          <a class="project-card" href="https://github.com/veersheth/quarry" target="_blank" rel="noopener noreferrer" data-skills="Tauri,Rust,Svelte,Figma">
+            <div class="project-card-title">Quarry</div>
+            <div class="project-card-description">A Linux launcher that brings apps, clipboard history, search, and everyday tools into one place.</div>
+            <div class="project-card-skills">Tauri, Rust, Svelte, Figma</div>
+          </a>
+          <a class="project-card" href="https://github.com/veersheth/wayland-face-cursor" target="_blank" rel="noopener noreferrer" data-skills="Python,OpenCV">
+            <div class="project-card-title">Wayland Face Cursor</div>
+            <div class="project-card-description">Control the cursor on Wayland with head movement tracked through a webcam.</div>
+            <div class="project-card-skills">Python, OpenCV</div>
+          </a>
+          <a class="project-card" href="https://github.com/veersheth/meditator" target="_blank" rel="noopener noreferrer" data-skills="Flutter,Dart">
+            <div class="project-card-title">Meditator</div>
+            <div class="project-card-description">A meditation timer that rewards completed sessions and deducts points for abandoned ones.</div>
+            <div class="project-card-skills">Flutter, Dart</div>
+          </a>
+        </div>
+        <div class="projects-controls">
+          <button class="projects-btn projects-prev" aria-label="Previous project">←</button>
+          <button class="projects-btn projects-next" aria-label="Next project">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">2026</div>
+    <script>
+      const emailButton = document.querySelector('.email-text');
+      emailButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('veerksheth@gmail.com');
+          emailButton.textContent = 'Copied to clipboard';
+          setTimeout(() => {
+            emailButton.textContent = 'veerksheth [at] gmail [dot] com';
+          }, 2000);
+        } catch {
+          emailButton.textContent = 'Could not copy email';
+        }
+      });
+    </script>
+  </body>
+</html>
