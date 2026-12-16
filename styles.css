@@ -2,6 +2,13 @@
 
 :root {
   color-scheme: light;
+  --font-size-body: 17px;
+  --font-size-heading: 19px;
+  --section-spacing: 56px;
+  --card-spacing: 12px;
+  --card-padding: 24px;
+  --card-radius: 12px;
+  --transition-duration: 200ms;
   --background: #fbfaf6;
   --text: #222;
   --muted: #666;
@@ -26,19 +33,25 @@ body {
   padding: 48px 24px;
   background: var(--background);
   color: var(--text);
-  font: 16px/1.6 'Source Serif 4', Georgia, serif;
-  transition: background-color 200ms ease, color 200ms ease;
+  font: var(--font-size-body)/1.6 'Source Serif 4', Georgia, serif;
+  transition: background-color var(--transition-duration) ease, color var(--transition-duration) ease;
 }
 
 .hello,
 .android-apps,
 .experience,
 .projects {
-  margin-bottom: 56px;
+  margin-bottom: var(--section-spacing);
+}
+
+.name,
+.heading {
+  font-size: var(--font-size-heading);
+  font-weight: normal;
 }
 
 .name {
-  font-size: 2.5rem;
+  margin: 0;
   line-height: 1.2;
 }
 
@@ -60,7 +73,7 @@ body {
   border: 1px solid var(--accent);
   border-radius: 50%;
   background: var(--accent);
-  transition: background-color 200ms ease, border-color 200ms ease;
+  transition: background-color var(--transition-duration) ease, border-color var(--transition-duration) ease;
 }
 
 @keyframes blur-in {
@@ -103,8 +116,6 @@ body {
 }
 
 .heading {
-  font-size: 1.6rem;
-  font-weight: normal;
   margin: 0 0 16px;
 }
 
@@ -121,7 +132,7 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .links a,
@@ -147,7 +158,7 @@ a:focus-visible {
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: color 200ms ease, opacity 160ms ease;
+  transition: color var(--transition-duration) ease, opacity 160ms ease;
 }
 
 .email-text.is-changing {
@@ -175,21 +186,21 @@ a:focus-visible {
   text-align: right;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .android-apps-card,
 .experience-card,
 .project-card {
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  transition: border-color 200ms ease, color 200ms ease;
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  transition: border-color var(--transition-duration) ease, color var(--transition-duration) ease;
 }
 
 .experience-card + .experience-card,
 .project-card + .project-card {
-  margin-top: 12px;
+  margin-top: var(--card-spacing);
 }
 
 .android-apps-card:hover,
@@ -212,7 +223,7 @@ a:focus-visible {
 }
 
 .project-card-title {
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .experience-card-header {
@@ -222,22 +233,17 @@ a:focus-visible {
   gap: 0 16px;
 }
 
-.experience-card-title,
-.project-card-title {
-  font-size: 1.2rem;
-}
-
 .experience-card-date,
 .experience-card-company,
 .project-card-skills,
 .footer {
   color: var(--muted);
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .experience-card-date .highlight {
   color: var(--accent);
-  transition: color 200ms ease;
+  transition: color var(--transition-duration) ease;
 }
 
 .project-card-description {
