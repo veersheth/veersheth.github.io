@@ -198,6 +198,32 @@ a:focus-visible {
   transition: border-color var(--transition-duration) ease, color var(--transition-duration) ease;
 }
 
+.android-apps-card,
+.project-card {
+  position: relative;
+  border-width: 1px 2px 2px 1px;
+}
+
+.android-apps-card::after,
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: solid var(--accent);
+  border-width: 1px 4px 4px 1px;
+  border-radius: var(--card-radius);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-duration) ease;
+}
+
+.android-apps-card:hover::after,
+.android-apps-card:focus-visible::after,
+.project-card:hover::after,
+.project-card:focus-visible::after {
+  opacity: 1;
+}
+
 .experience-card + .experience-card,
 .project-card + .project-card {
   margin-top: var(--card-spacing);
@@ -207,7 +233,6 @@ a:focus-visible {
 .android-apps-card:focus-visible,
 .project-card:hover,
 .project-card:focus-visible {
-  border-color: var(--accent);
   text-decoration: none;
   color: var(--text);
 }
@@ -263,6 +288,8 @@ a:focus-visible {
   .android-apps-card,
   .experience-card,
   .project-card,
+  .android-apps-card::after,
+  .project-card::after,
   .project-card-title,
   .experience-card-date,
   .experience-card-company,
