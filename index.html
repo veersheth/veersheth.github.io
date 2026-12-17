@@ -83,14 +83,13 @@
     <script>
       const emailButton = document.querySelector('.email-text');
       const emailLabel = 'veerksheth [at] gmail [dot] com';
-      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let restoreEmailTimer;
       let messageVersion = 0;
 
       async function showEmailMessage(message) {
         const version = ++messageVersion;
         emailButton.classList.add('is-changing');
-        await new Promise(resolve => setTimeout(resolve, reduceMotion.matches ? 0 : 160));
+        await new Promise(resolve => setTimeout(resolve, 160));
         if (version !== messageVersion) return;
         emailButton.textContent = message;
         emailButton.setAttribute('aria-label', message === emailLabel ? 'Copy email address' : message);

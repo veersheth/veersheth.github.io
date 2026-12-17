@@ -279,27 +279,6 @@ a:focus-visible {
   text-align: right;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body,
-  .name-circle,
-  a,
-  .email-text,
-  .android-apps-link,
-  .android-apps-card,
-  .experience-card,
-  .project-card,
-  .android-apps-card::after,
-  .project-card::after,
-  .project-card-title,
-  .experience-card-date,
-  .experience-card-company,
-  .project-card-skills,
-  .footer,
-  .experience-card-date .highlight {
-    transition: none;
-  }
-}
-
 .footer {
   text-align: center;
 }
@@ -326,8 +305,7 @@ a:focus-visible {
     text-align: left;
   }
 
-  .project-card-skills,
-  .footer {
+  .project-card-skills {
     text-align: left;
   }
 }
